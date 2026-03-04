@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shravan Pai | Portfolio</title>
+    <meta name="description"
+        content="Portfolio of Shravan Pai - MCA student, Developer, Cybersecurity & Data Analytics Enthusiast.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Particle Canvas Background -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Floating Navigation -->
+    <nav id="floating-nav">
+        <div class="nav-logo">SHRAVAN<span class="dot">.</span></div>
+        <div class="nav-actions">
+            <a href="https://github.com/ShArAvaNPai" target="_blank" class="nav-icon" aria-label="GitHub"><i
+                    class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/in/shravan-pai" target="_blank" class="nav-icon" aria-label="LinkedIn"><i
+                    class="fab fa-linkedin-in"></i></a>
+            <button id="theme-toggle" class="nav-icon" aria-label="Toggle theme">
+                <i class="fas fa-moon" id="theme-icon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Bento Grid -->
+    <main class="bento-grid">
+
+        <!-- 1. Hero Tile (large) -->
+        <div class="bento-tile tile-hero magnetic" id="tile-hero">
+            <div class="tile-content">
+                <div class="hero-badge">Available for opportunities</div>
+                <h1>Shravan <span class="gradient-text">Pai</span></h1>
+                <p class="hero-subtitle">Developer · Cybersecurity · Data Analytics</p>
+                <p class="hero-desc">MCA student at Poornaprajna Institute of Management. Building secure & intelligent
+                    digital solutions.</p>
+                <div class="hero-ctas">
+                    <a href="mailto:shravanpai83530@gmail.com" class="btn-primary" id="cta-contact">
+                        <i class="fas fa-paper-plane"></i> Get In Touch
+                    </a>
+                    <a href="https://github.com/ShArAvaNPai" target="_blank" class="btn-outline" id="cta-work">
+                        <i class="fab fa-github"></i> View Work
+                    </a>
+                </div>
+            </div>
+            <div class="hero-glow"></div>
+        </div>
+
+        <!-- 2. Terminal Tile -->
+        <div class="bento-tile tile-terminal magnetic" id="tile-terminal">
+            <div class="terminal-header">
+                <div class="terminal-dots">
+                    <span class="dot-red"></span>
+                    <span class="dot-yellow"></span>
+                    <span class="dot-green"></span>
+                </div>
+                <span class="terminal-title">shravan@portfolio:~</span>
+            </div>
+            <div class="terminal-body" id="terminal-output">
+                <div class="terminal-line">
+                    <span class="prompt">$</span> <span class="typing" id="terminal-text"></span><span
+                        class="cursor">▌</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Clock Tile -->
+        <div class="bento-tile tile-clock magnetic" id="tile-clock">
+            <div class="clock-time" id="clock-time">00:00</div>
+            <div class="clock-seconds" id="clock-seconds">:00</div>
+            <div class="clock-date" id="clock-date">Loading...</div>
+            <div class="clock-label">IST · India</div>
+        </div>
+
+        <!-- 4. Interests "Now Playing" Tile -->
+        <div class="bento-tile tile-interests magnetic" id="tile-interests">
+            <div class="now-playing-header">
+                <i class="fas fa-broadcast-tower pulse-icon"></i>
+                <span>CURRENTLY INTO</span>
+            </div>
+            <div class="interest-track">
+                <div class="interest-icon cyber-icon">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <div class="interest-info">
+                    <div class="interest-name">Cybersecurity</div>
+                    <div class="interest-detail">Google Certified · Threat Analysis · Network Security</div>
+                </div>
+            </div>
+            <div class="interest-track">
+                <div class="interest-icon data-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="interest-info">
+                    <div class="interest-name">Data Analytics</div>
+                    <div class="interest-detail">Python · Data Visualization · ML Insights</div>
+                </div>
+            </div>
+            <div class="equalizer" id="equalizer">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+            </div>
+        </div>
+
+        <!-- 5. Skills Radar Tile -->
+        <div class="bento-tile tile-skills magnetic" id="tile-skills">
+            <h3 class="tile-label"><i class="fas fa-radar"></i> Skills</h3>
+            <canvas id="radar-chart" width="280" height="280"></canvas>
+        </div>
+
+        <!-- 6. Education Tile -->
+        <div class="bento-tile tile-education magnetic" id="tile-education">
+            <h3 class="tile-label"><i class="fas fa-graduation-cap"></i> Education</h3>
+            <div class="edu-timeline">
+                <div class="edu-item edu-current">
+                    <div class="edu-dot"></div>
+                    <div class="edu-content">
+                        <span class="edu-year">2024 — Present</span>
+                        <h4>Master of Computer Application</h4>
+                        <p>Poornaprajna Institute of Management</p>
+                    </div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-dot"></div>
+                    <div class="edu-content">
+                        <span class="edu-year">2021 — 2024</span>
+                        <h4>Bachelor of Computer Applications</h4>
+                        <p>Shri Bhuvanendra College, Karkala</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Project 1 Tile -->
+        <div class="bento-tile tile-project magnetic" id="tile-project1">
+            <div class="project-gradient project-grad-1"></div>
+            <div class="project-content">
+                <div class="project-icon"><i class="fas fa-shopping-cart"></i></div>
+                <h4>FeelItBuy E-Commerce</h4>
+                <p>Full-stack e-commerce platform for seamless online shopping.</p>
+                <div class="project-tags">
+                    <span>E-Commerce</span>
+                    <span>Web Dev</span>
+                </div>
+                <a href="https://www.feelitbuy.com/" target="_blank" class="project-link" id="project-link-1">
+                    Visit <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- 8. Project 2 Tile -->
+        <div class="bento-tile tile-project magnetic" id="tile-project2">
+            <div class="project-gradient project-grad-2"></div>
+            <div class="project-content">
+                <div class="project-icon"><i class="fas fa-car"></i></div>
+                <h4>Automated Toll System</h4>
+                <p>ML-powered toll management with React UI for vehicle detection.</p>
+                <div class="project-tags">
+                    <span>ML</span>
+                    <span>React</span>
+                    <span>Automation</span>
+                </div>
+                <a href="https://github.com/ShArAvaNPai/Autotoll1" target="_blank" class="project-link"
+                    id="project-link-2">
+                    GitHub <i class="fab fa-github"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- 9. Project 3 Tile -->
+        <div class="bento-tile tile-project magnetic" id="tile-project3">
+            <div class="project-gradient project-grad-3"></div>
+            <div class="project-content">
+                <div class="project-icon"><i class="fas fa-leaf"></i></div>
+                <h4>Nisarga Yoga - Home Stay</h4>
+                <p>A serene home stay and yoga retreat website built with React and Tailwind CSS.</p>
+                <div class="project-tags">
+                    <span>React</span>
+                    <span>Tailwind</span>
+                </div>
+                <a href="https://nisargayogamalpe.vercel.app/" target="_blank" class="project-link" id="project-link-3">
+                    Visit <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- 10. Heatmap Tile -->
+        <div class="bento-tile tile-heatmap magnetic" id="tile-heatmap">
+            <h3 class="tile-label"><i class="fas fa-fire"></i> Activity</h3>
+            <div class="heatmap-grid" id="heatmap-grid"></div>
+            <div class="heatmap-legend">
+                <span>Less</span>
+                <span class="hm-box hm-0"></span>
+                <span class="hm-box hm-1"></span>
+                <span class="hm-box hm-2"></span>
+                <span class="hm-box hm-3"></span>
+                <span class="hm-box hm-4"></span>
+                <span>More</span>
+            </div>
+        </div>
+
+        <!-- 10. Quote Tile -->
+        <div class="bento-tile tile-quote magnetic" id="tile-quote">
+            <i class="fas fa-quote-left quote-icon"></i>
+            <p class="quote-text" id="quote-text">The only truly secure system is one that is powered off, cast in a
+                block of concrete, and sealed in a lead-lined room.</p>
+            <span class="quote-author" id="quote-author">— Gene Spafford</span>
+        </div>
+
+        <!-- 11. Conference Tile -->
+        <div class="bento-tile tile-conference magnetic" id="tile-conference">
+            <div class="conf-badge"><i class="fas fa-award"></i> Published Research</div>
+            <h4 class="conf-title">Strategic Company Analysis of Cyber Law and Security</h4>
+            <p class="conf-subtitle">Future Challenges and Opportunities</p>
+            <div class="conf-event">
+                <i class="fas fa-globe"></i> Indo-Kenyan International Conference
+            </div>
+        </div>
+
+        <!-- 12. Certifications Tile -->
+        <div class="bento-tile tile-certs magnetic" id="tile-certs">
+            <h3 class="tile-label"><i class="fas fa-certificate"></i> Certifications</h3>
+            <div class="cert-list">
+                <div class="cert-item">
+                    <i class="fab fa-google cert-icon-google"></i>
+                    <div>
+                        <strong>Google Professional Cybersecurity</strong>
+                        <p>Network Security & Threat Analysis</p>
+                    </div>
+                </div>
+                <div class="cert-item">
+                    <i class="fas fa-credit-card cert-icon-mc"></i>
+                    <div>
+                        <strong>Mastercard Job Simulation</strong>
+                        <p>Forage Program</p>
+                    </div>
+                </div>
+                <div class="cert-item">
+                    <i class="fas fa-laptop-code cert-icon-nptel"></i>
+                    <div>
+                        <strong>Joy of Computing using Python</strong>
+                        <p>NPTEL Certification</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 13. Contact Tile -->
+        <div class="bento-tile tile-contact magnetic" id="tile-contact">
+            <h3 class="tile-label"><i class="fas fa-envelope"></i> Let's Connect</h3>
+            <div class="contact-links">
+                <a href="mailto:shravanpai83530@gmail.com" class="contact-chip" id="contact-email">
+                    <i class="fas fa-envelope"></i> shravanpai83530@gmail.com
+                </a>
+                <a href="tel:8861260821" class="contact-chip" id="contact-phone">
+                    <i class="fas fa-phone"></i> 8861260821
+                </a>
+                <a href="https://linkedin.com/in/shravan-pai" target="_blank" class="contact-chip"
+                    id="contact-linkedin">
+                    <i class="fab fa-linkedin-in"></i> LinkedIn
+                </a>
+                <a href="https://github.com/ShArAvaNPai" target="_blank" class="contact-chip" id="contact-github">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+            <form id="contact-form" class="mini-form">
+                <input type="text" id="name" placeholder="Your name" required>
+                <input type="email" id="email" placeholder="Your email" required>
+                <textarea id="message" rows="2" placeholder="Quick message..." required></textarea>
+                <button type="submit" class="btn-primary btn-small" id="btn-send">
+                    <i class="fas fa-paper-plane"></i> Send
+                </button>
+            </form>
+        </div>
+
+    </main>
+
+    <!-- Easter Egg Overlay -->
+    <div class="easter-egg-overlay" id="easter-egg">
+        <div class="easter-egg-content">
+            <h2>🎉 You found the Easter Egg!</h2>
+            <p>Konami Code Activated: ↑↑↓↓←→←→BA</p>
+            <p class="easter-sub">You're clearly a person of culture 🎮</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <p>&copy; 2026 Shravan Pai · Built with <i class="fas fa-heart" style="color: #ef4444;"></i> and caffeine</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
